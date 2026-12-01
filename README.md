@@ -2,8 +2,8 @@
 
 Statisk sida (ingen byggprocess, inga externa typsnitt/skript). Filer:
 
-- `index.html` – startsida: berättelsen, spel (Mosquito med skärmdumpar), husregler, Google-noter, Ko-fi-dricksburk. Språk sv/en/fi.
-- `privacy.html` – integritetspolicy + ansvarsfriskrivning på sv/en/fi (krävs av Google Play).
+- `index.html` – startsida: berättelsen, spel (Mosquito med skärmdumpar), husregler, Google-noter, Ko-fi-dricksburk. Språk: sv, en, fi, es, pt, de, fr, ja, ko, id (rullgardinsmeny uppe till höger; texterna ligger i `T` i skriptet längst ner).
+- `privacy.html` – integritetspolicy + ansvarsfriskrivning på samma tio språk (krävs av Google Play).
 - `img/` – skärmdumpar och ikon, `favicon.png`.
 
 ## Länkar som spelet använder

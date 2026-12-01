@@ -17,9 +17,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
 .wrap{max-width:720px;margin:0 auto;padding:0 20px 64px}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0 28px;font:13px/1 var(--mono);color:var(--muted)}
 .bar a{color:var(--muted);text-decoration:none}
-.langs{display:flex;gap:4px}
-.langs button{font:600 13px/1 var(--mono);color:var(--muted);background:none;border:1px solid var(--line);padding:8px 10px;border-radius:3px;cursor:pointer}
-.langs button[aria-pressed="true"]{color:var(--ink);background:var(--amber);border-color:var(--amber)}
+.langs select{font:600 13px/1 var(--mono);color:var(--amber);background:var(--ink);border:1px solid var(--line);padding:8px 28px 8px 10px;border-radius:3px;cursor:pointer;
+  appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--amber) 50%),linear-gradient(135deg,var(--amber) 50%,transparent 50%);
+  background-position:calc(100% - 14px) 52%,calc(100% - 9px) 52%;background-size:5px 5px;background-repeat:no-repeat}
+.langs select:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 h1{font:900 clamp(30px,5vw,44px)/1.05 var(--display);letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
 .meta{font:13px/1.5 var(--mono);color:var(--muted);margin:0 0 28px}
 .sum{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:8px;padding:18px 20px;margin:0 0 32px}
@@ -28,16 +29,14 @@ h2{font:800 19px/1.3 var(--body);margin:30px 0 8px;color:var(--amber)}
 p,li{margin:0 0 12px}
 ul{padding-left:20px}
 [data-lang]{display:none}
-html[lang="sv"] [data-lang="sv"],html[lang="en"] [data-lang="en"],html[lang="fi"] [data-lang="fi"]{display:block}
+html[lang="sv"] [data-lang="sv"],html[lang="en"] [data-lang="en"],html[lang="fi"] [data-lang="fi"],html[lang="es"] [data-lang="es"],html[lang="pt"] [data-lang="pt"],html[lang="de"] [data-lang="de"],html[lang="fr"] [data-lang="fr"],html[lang="ja"] [data-lang="ja"],html[lang="ko"] [data-lang="ko"],html[lang="id"] [data-lang="id"]{display:block}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="bar">
     <a href="index.html" id="home">← Gublijare Production</a>
-    <div class="langs" role="group" aria-label="Language">
-      <button type="button" data-l="sv">SV</button><button type="button" data-l="en">EN</button><button type="button" data-l="fi">FI</button>
-    </div>
+    <label class="langs"><span class="sr">Language</span><select id="lang" aria-label="Language"><option value="sv">Svenska</option><option value="en">English</option><option value="fi">Suomi</option><option value="es">Español</option><option value="pt">Português</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option></select></label>
   </div>
 
   <!-- ENGLISH -->
@@ -117,19 +116,188 @@ html[lang="sv"] [data-lang="sv"],html[lang="en"] [data-lang="en"],html[lang="fi"
     <h2>Muutokset ja yhteystiedot</h2>
     <p>Jos käytäntö muuttuu, uusi versio julkaistaan tällä sivulla uudella päivämäärällä. Kysymykset: <span class="mail">mikaelberglund175@gmail.com</span></p>
   </article>
+
+  <article data-lang="es">
+    <h1>Política de privacidad</h1>
+    <p class="meta">Gublijare Production · Se aplica a todos nuestros juegos, incluido Mosquito: Summer Bite (com.gublijare.mosquito), y a este sitio web · Última actualización: 27 de noviembre de 2026</p>
+    <div class="sum"><p><strong>Versión corta:</strong> no recogemos ningún dato personal. Sin cuentas, sin anuncios, sin analítica, sin rastreo.</p></div>
+    <h2>Qué guardan los juegos</h2>
+    <p>Los juegos guardan récords, ajustes (sonido, idioma, sensibilidad de inclinación) y progreso, como la insignia de la Academia de Mosquitos. Todo se guarda solo en tu propio dispositivo y nunca se envía a nosotros ni a nadie. Si desinstalas el juego, se borra. En Mosquito también puedes reiniciar la insignia desde la pantalla Acerca de.</p>
+    <h2>Lo que no hacemos</h2>
+    <ul>
+      <li>Ningún tipo de publicidad ni SDK publicitarios.</li>
+      <li>Sin analítica, informes de fallos ni rastreo (sin Google Analytics, Firebase ni AdMob).</li>
+      <li>Sin cuentas, sin inicio de sesión, sin contactos, sin ubicación, sin cámara ni micrófono.</li>
+      <li>Nunca vendemos ni compartimos datos, porque no tenemos ninguno.</li>
+    </ul>
+    <h2>Propinas (compras dentro de la app)</h2>
+    <p>Mosquito tiene un bote de propinas opcional. Las propinas las gestiona por completo Google Play. El juego solo se conecta a Google Play cuando abres el bote, para mostrar precios y completar una compra. Nunca vemos tu nombre, tu tarjeta ni tus datos de pago. Google trata esos datos según la <a href="https://policies.google.com/privacy?hl=es">Política de privacidad de Google</a>. Las propinas no desbloquean ni cambian nada en el juego.</p>
+    <h2>Este sitio web</h2>
+    <p>El sitio no usa cookies ni analítica y no carga fuentes ni scripts de otras empresas. Está alojado en GitHub Pages; como cualquier alojamiento, GitHub puede guardar registros técnicos, como direcciones IP, por seguridad. Consulta la <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Declaración de privacidad de GitHub</a>. El enlace de propinas de Ko-fi te lleva a Ko-fi, que tiene su propia política de privacidad.</p>
+    <h2>Niños</h2>
+    <p>Los juegos no recogen datos de nadie, tampoco de niños.</p>
+    <h2>Aviso legal</h2>
+    <p>Nuestros juegos son ficción. Todos los personajes, personas, familias y lugares son inventados, y cualquier parecido con personas reales es casualidad. Gublijare Production no se hace responsable de picaduras de mosquito, manotazos ni golpes reales. Por favor, no imites al mosquito.</p>
+    <h2>Cambios y contacto</h2>
+    <p>Si esta política cambia, la nueva versión se publicará en esta página con una nueva fecha. Preguntas: <span class="mail">mikaelberglund175@gmail.com</span></p>
+  </article>
+  <article data-lang="pt">
+    <h1>Política de privacidade</h1>
+    <p class="meta">Gublijare Production · Vale para todos os nossos jogos, incluindo Mosquito: Summer Bite (com.gublijare.mosquito), e para este site · Atualizada em 27 de novembro de 2026</p>
+    <div class="sum"><p><strong>Versão curta:</strong> não coletamos nenhum dado pessoal. Sem contas, sem anúncios, sem análises, sem rastreamento.</p></div>
+    <h2>O que os jogos salvam</h2>
+    <p>Os jogos salvam recordes, configurações (som, idioma, sensibilidade de inclinação) e progresso, como o distintivo da Academia dos Mosquitos. Tudo fica só no seu aparelho e nunca é enviado para nós nem para ninguém. Desinstalar o jogo apaga tudo. No Mosquito você também pode zerar o distintivo na tela Sobre.</p>
+    <h2>O que não fazemos</h2>
+    <ul>
+      <li>Nenhum tipo de publicidade e nenhum SDK de anúncios.</li>
+      <li>Sem análises, relatórios de falhas ou rastreamento (sem Google Analytics, Firebase ou AdMob).</li>
+      <li>Sem contas, sem login, sem contatos, sem localização, sem câmera ou microfone.</li>
+      <li>Nunca vendemos nem compartilhamos dados, porque não temos nenhum.</li>
+    </ul>
+    <h2>Gorjetas (compras no app)</h2>
+    <p>O Mosquito tem um pote de gorjetas opcional. As gorjetas são processadas inteiramente pelo Google Play. O jogo só se conecta ao Google Play quando você abre o pote, para mostrar preços e concluir uma compra. Nunca vemos seu nome, cartão ou dados de pagamento. O Google trata esses dados conforme a <a href="https://policies.google.com/privacy?hl=pt-BR">Política de Privacidade do Google</a>. Gorjetas não desbloqueiam nem mudam nada no jogo.</p>
+    <h2>Este site</h2>
+    <p>O site não usa cookies nem análises e não carrega fontes ou scripts de outras empresas. Ele fica hospedado no GitHub Pages; como qualquer hospedagem, o GitHub pode guardar registros técnicos, como endereços IP, por segurança. Veja a <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Declaração de Privacidade do GitHub</a>. O link de gorjeta do Ko-fi leva ao Ko-fi, que tem sua própria política de privacidade.</p>
+    <h2>Crianças</h2>
+    <p>Os jogos não coletam dados de ninguém, incluindo crianças.</p>
+    <h2>Aviso legal</h2>
+    <p>Nossos jogos são ficção. Todos os personagens, pessoas, famílias e lugares são inventados, e qualquer semelhança com pessoas reais é coincidência. A Gublijare Production não se responsabiliza por picadas de mosquito, tapas ou pancadas de verdade. Por favor, não imite o mosquito.</p>
+    <h2>Mudanças e contato</h2>
+    <p>Se esta política mudar, a nova versão será publicada nesta página com uma nova data. Dúvidas: <span class="mail">mikaelberglund175@gmail.com</span></p>
+  </article>
+  <article data-lang="de">
+    <h1>Datenschutzerklärung</h1>
+    <p class="meta">Gublijare Production · Gilt für alle unsere Spiele, darunter Mosquito: Summer Bite (com.gublijare.mosquito), und für diese Website · Zuletzt aktualisiert am 27. November 2026</p>
+    <div class="sum"><p><strong>Kurz gesagt:</strong> Wir erheben keine personenbezogenen Daten. Keine Konten, keine Werbung, keine Analyse, kein Tracking.</p></div>
+    <h2>Was die Spiele speichern</h2>
+    <p>Die Spiele speichern Highscores, Einstellungen (Ton, Sprache, Neigungsempfindlichkeit) und Fortschritt wie das Abzeichen der Mückenakademie. Das liegt nur auf deinem eigenen Gerät und wird nie an uns oder andere gesendet. Wenn du das Spiel deinstallierst, ist es weg. In Mosquito kannst du das Abzeichen auch im Info-Bildschirm zurücksetzen.</p>
+    <h2>Was wir nicht tun</h2>
+    <ul>
+      <li>Keinerlei Werbung und keine Werbe-SDKs.</li>
+      <li>Keine Analyse, keine Absturzberichte, kein Tracking (kein Google Analytics, Firebase oder AdMob).</li>
+      <li>Keine Konten, keine Anmeldung, keine Kontakte, kein Standort, keine Kamera, kein Mikrofon.</li>
+      <li>Wir verkaufen oder teilen nie Daten, denn wir haben keine.</li>
+    </ul>
+    <h2>Trinkgeld (In-App-Käufe)</h2>
+    <p>Mosquito hat ein freiwilliges Trinkgeldglas. Trinkgeld wird vollständig über Google Play abgewickelt. Das Spiel verbindet sich nur mit Google Play, wenn du das Trinkgeldglas öffnest, um Preise anzuzeigen und einen Kauf abzuschließen. Wir sehen nie deinen Namen, deine Karte oder deine Zahlungsdaten. Google verarbeitet diese Daten gemäß der <a href="https://policies.google.com/privacy?hl=de">Google-Datenschutzerklärung</a>. Trinkgeld schaltet nichts frei und ändert nichts im Spiel.</p>
+    <h2>Diese Website</h2>
+    <p>Die Seite verwendet keine Cookies, keine Analyse und lädt keine Schriften oder Skripte anderer Firmen. Sie wird auf GitHub Pages gehostet; wie jeder Hoster kann GitHub aus Sicherheitsgründen technische Protokolle wie IP-Adressen speichern. Siehe die <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub-Datenschutzerklärung</a>. Der Ko-fi-Trinkgeldlink führt zu Ko-fi, das eine eigene Datenschutzerklärung hat.</p>
+    <h2>Kinder</h2>
+    <p>Die Spiele erheben von niemandem Daten, auch nicht von Kindern.</p>
+    <h2>Haftungsausschluss</h2>
+    <p>Unsere Spiele sind Fiktion. Alle Figuren, Personen, Familien und Orte sind erfunden; Ähnlichkeiten mit echten Personen sind zufällig. Gublijare Production übernimmt keine Haftung für echte Mückenstiche, Klatscher oder Schläge. Bitte mach die Mücke nicht nach.</p>
+    <h2>Änderungen und Kontakt</h2>
+    <p>Wenn sich diese Erklärung ändert, wird die neue Version mit neuem Datum auf dieser Seite veröffentlicht. Fragen: <span class="mail">mikaelberglund175@gmail.com</span></p>
+  </article>
+  <article data-lang="fr">
+    <h1>Politique de confidentialité</h1>
+    <p class="meta">Gublijare Production · S'applique à tous nos jeux, dont Mosquito: Summer Bite (com.gublijare.mosquito), et à ce site · Dernière mise à jour : 27 novembre 2026</p>
+    <div class="sum"><p><strong>En bref :</strong> nous ne collectons aucune donnée personnelle. Pas de compte, pas de pub, pas d'analyse, pas de pistage.</p></div>
+    <h2>Ce que les jeux enregistrent</h2>
+    <p>Les jeux enregistrent les records, les réglages (son, langue, sensibilité d'inclinaison) et la progression, comme l'insigne de l'Académie des moustiques. Tout reste uniquement sur ton appareil et n'est jamais envoyé ni à nous ni à personne. Désinstaller le jeu efface tout. Dans Mosquito, tu peux aussi réinitialiser l'insigne depuis l'écran À propos.</p>
+    <h2>Ce que nous ne faisons pas</h2>
+    <ul>
+      <li>Aucune publicité, et aucun SDK publicitaire.</li>
+      <li>Pas d'analyse, de rapports de plantage ni de pistage (pas de Google Analytics, Firebase ou AdMob).</li>
+      <li>Pas de compte, pas de connexion, pas de contacts, pas de localisation, ni caméra ni micro.</li>
+      <li>Nous ne vendons ni ne partageons jamais de données, car nous n'en avons pas.</li>
+    </ul>
+    <h2>Pourboires (achats intégrés)</h2>
+    <p>Mosquito propose un pot à pourboires facultatif. Les pourboires sont entièrement gérés par Google Play. Le jeu se connecte à Google Play uniquement quand tu ouvres le pot, pour afficher les prix et finaliser un achat. Nous ne voyons jamais ton nom, ta carte ni tes données de paiement. Google traite ces données selon les <a href="https://policies.google.com/privacy?hl=fr">Règles de confidentialité de Google</a>. Les pourboires ne débloquent et ne changent rien dans le jeu.</p>
+    <h2>Ce site</h2>
+    <p>Le site n'utilise ni cookies ni outils d'analyse et ne charge aucune police ni aucun script d'autres entreprises. Il est hébergé sur GitHub Pages ; comme tout hébergeur, GitHub peut conserver des journaux techniques, comme les adresses IP, pour des raisons de sécurité. Voir la <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">déclaration de confidentialité de GitHub</a>. Le lien de pourboire Ko-fi mène à Ko-fi, qui a sa propre politique de confidentialité.</p>
+    <h2>Enfants</h2>
+    <p>Les jeux ne collectent de données auprès de personne, enfants compris.</p>
+    <h2>Avertissement</h2>
+    <p>Nos jeux sont de la fiction. Tous les personnages, personnes, familles et lieux sont inventés, et toute ressemblance avec des personnes réelles est fortuite. Gublijare Production décline toute responsabilité pour les vraies piqûres de moustique, tapes ou claques. Merci de ne pas imiter le moustique.</p>
+    <h2>Modifications et contact</h2>
+    <p>Si cette politique change, la nouvelle version sera publiée sur cette page avec une nouvelle date. Questions : <span class="mail">mikaelberglund175@gmail.com</span></p>
+  </article>
+  <article data-lang="ja">
+    <h1>プライバシーポリシー</h1>
+    <p class="meta">Gublijare Production · Mosquito: Summer Bite（com.gublijare.mosquito）を含むすべてのゲームと、このウェブサイトに適用されます · 最終更新日：2026年11月27日</p>
+    <div class="sum"><p><strong>要約：</strong>個人データは一切収集しません。アカウントなし、広告なし、分析なし、追跡なし。</p></div>
+    <h2>ゲームが保存するもの</h2>
+    <p>ゲームはハイスコア、設定（サウンド、言語、傾きの感度）、モスキート・アカデミーのバッジなどの進行状況を保存します。これらはあなたの端末の中だけに保存され、私たちやほかの誰かに送られることはありません。ゲームをアンインストールすると削除されます。Mosquitoでは「About」画面からバッジをリセットすることもできます。</p>
+    <h2>私たちがしないこと</h2>
+    <ul>
+      <li>いかなる広告も表示せず、広告SDKも使いません。</li>
+      <li>分析、クラッシュレポート、追跡は行いません（Google Analytics、Firebase、AdMobは不使用）。</li>
+      <li>アカウント、ログイン、連絡先、位置情報、カメラ、マイクは使いません。</li>
+      <li>データを販売・共有することはありません。そもそもデータを持っていないからです。</li>
+    </ul>
+    <h2>チップ（アプリ内購入）</h2>
+    <p>Mosquitoには任意のチップ箱があります。チップの処理はすべてGoogle Playが行います。ゲームがGoogle Playに接続するのは、チップ箱を開いて価格を表示し購入を完了するときだけです。お名前、カード、支払い情報を私たちが見ることはありません。これらのデータは<a href="https://policies.google.com/privacy?hl=ja">Googleのプライバシーポリシー</a>に従ってGoogleが取り扱います。チップによってゲーム内で何かが解放・変更されることはありません。</p>
+    <h2>このウェブサイト</h2>
+    <p>このサイトはCookieや分析ツールを使わず、ほかの会社からフォントやスクリプトを読み込みません。GitHub Pagesでホストされており、一般的なホスティングと同様に、GitHubがセキュリティのためにIPアドレスなどの技術的なログを保存する場合があります。詳しくは<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHubのプライバシーに関する声明</a>をご覧ください。Ko-fiのチップリンクはKo-fiに移動します。Ko-fiには独自のプライバシーポリシーがあります。</p>
+    <h2>子どもについて</h2>
+    <p>ゲームは子どもを含め、誰からもデータを収集しません。</p>
+    <h2>免責事項</h2>
+    <p>私たちのゲームはフィクションです。登場するキャラクター、人物、家族、場所はすべて架空のもので、実在の人物との類似は偶然です。Gublijare Productionは、実際の蚊による刺され、たたかれ、ぶたれなどについて一切の責任を負いません。蚊のまねはしないでください。</p>
+    <h2>変更とお問い合わせ</h2>
+    <p>このポリシーが変更された場合は、新しい日付とともにこのページに掲載します。お問い合わせ： <span class="mail">mikaelberglund175@gmail.com</span></p>
+  </article>
+  <article data-lang="ko">
+    <h1>개인정보 처리방침</h1>
+    <p class="meta">Gublijare Production · Mosquito: Summer Bite(com.gublijare.mosquito)를 포함한 모든 게임과 이 웹사이트에 적용됩니다 · 최종 수정일: 2026년 11월 27일</p>
+    <div class="sum"><p><strong>요약:</strong> 개인정보를 전혀 수집하지 않아요. 계정 없음, 광고 없음, 분석 없음, 추적 없음.</p></div>
+    <h2>게임이 저장하는 것</h2>
+    <p>게임은 최고 기록, 설정(소리, 언어, 기울기 감도), 모기 아카데미 배지 같은 진행 상황을 저장해요. 이 정보는 당신의 기기에만 저장되며 저희나 다른 누구에게도 전송되지 않아요. 게임을 삭제하면 함께 지워져요. Mosquito에서는 정보 화면에서 배지를 초기화할 수도 있어요.</p>
+    <h2>저희가 하지 않는 것</h2>
+    <ul>
+      <li>어떤 종류의 광고도, 광고 SDK도 없어요.</li>
+      <li>분석, 오류 보고, 추적이 없어요(Google Analytics, Firebase, AdMob 미사용).</li>
+      <li>계정, 로그인, 연락처, 위치, 카메라, 마이크를 사용하지 않아요.</li>
+      <li>데이터를 팔거나 공유하지 않아요. 애초에 데이터가 없으니까요.</li>
+    </ul>
+    <h2>팁(인앱 구매)</h2>
+    <p>Mosquito에는 선택 사항인 팁 항아리가 있어요. 팁은 전적으로 Google Play가 처리해요. 게임은 팁 항아리를 열 때만 가격을 보여 주고 구매를 완료하기 위해 Google Play에 연결해요. 저희는 당신의 이름, 카드, 결제 정보를 절대 볼 수 없어요. Google은 이 정보를 <a href="https://policies.google.com/privacy?hl=ko">Google 개인정보처리방침</a>에 따라 처리해요. 팁으로 게임 속에서 잠금 해제되거나 바뀌는 것은 없어요.</p>
+    <h2>이 웹사이트</h2>
+    <p>이 사이트는 쿠키나 분석 도구를 쓰지 않고, 다른 회사의 글꼴이나 스크립트를 불러오지 않아요. GitHub Pages에서 호스팅되며, 다른 호스팅 서비스와 마찬가지로 GitHub가 보안을 위해 IP 주소 같은 기술 로그를 보관할 수 있어요. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub 개인정보 보호정책</a>을 참고하세요. Ko-fi 팁 링크는 Ko-fi로 연결되며, Ko-fi에는 자체 개인정보 처리방침이 있어요.</p>
+    <h2>어린이</h2>
+    <p>게임은 어린이를 포함해 누구에게서도 데이터를 수집하지 않아요.</p>
+    <h2>면책 조항</h2>
+    <p>저희 게임은 허구예요. 모든 캐릭터, 인물, 가족, 장소는 지어낸 것이며 실제 인물과 비슷하더라도 우연이에요. Gublijare Production은 실제 모기에 물리거나 맞거나 찰싹 때린 일에 대해 책임지지 않아요. 모기를 따라 하지 마세요.</p>
+    <h2>변경 및 문의</h2>
+    <p>이 방침이 바뀌면 새 버전을 새 날짜와 함께 이 페이지에 올려요. 문의: <span class="mail">mikaelberglund175@gmail.com</span></p>
+  </article>
+  <article data-lang="id">
+    <h1>Kebijakan Privasi</h1>
+    <p class="meta">Gublijare Production · Berlaku untuk semua game kami, termasuk Mosquito: Summer Bite (com.gublijare.mosquito), dan situs web ini · Terakhir diperbarui 27 November 2026</p>
+    <div class="sum"><p><strong>Versi singkat:</strong> kami tidak mengumpulkan data pribadi apa pun. Tanpa akun, tanpa iklan, tanpa analitik, tanpa pelacakan.</p></div>
+    <h2>Apa yang disimpan game</h2>
+    <p>Game menyimpan skor tertinggi, pengaturan (suara, bahasa, sensitivitas kemiringan), dan kemajuan seperti lencana Akademi Nyamuk. Semua itu hanya disimpan di perangkatmu sendiri dan tidak pernah dikirim ke kami atau siapa pun. Menghapus game akan menghapusnya juga. Di Mosquito kamu juga bisa mengatur ulang lencana dari layar Tentang.</p>
+    <h2>Yang tidak kami lakukan</h2>
+    <ul>
+      <li>Tidak ada iklan dalam bentuk apa pun, dan tidak ada SDK iklan.</li>
+      <li>Tidak ada analitik, laporan crash, atau pelacakan (tanpa Google Analytics, Firebase, atau AdMob).</li>
+      <li>Tanpa akun, tanpa login, tanpa kontak, tanpa lokasi, tanpa kamera atau mikrofon.</li>
+      <li>Kami tidak pernah menjual atau membagikan data, karena kami tidak punya data.</li>
+    </ul>
+    <h2>Tip (pembelian dalam aplikasi)</h2>
+    <p>Mosquito punya toples tip opsional. Tip sepenuhnya diproses oleh Google Play. Game hanya terhubung ke Google Play saat kamu membuka toples tip, untuk menampilkan harga dan menyelesaikan pembelian. Kami tidak pernah melihat nama, kartu, atau detail pembayaranmu. Google menangani data tersebut sesuai <a href="https://policies.google.com/privacy?hl=id">Kebijakan Privasi Google</a>. Tip tidak membuka atau mengubah apa pun di dalam game.</p>
+    <h2>Situs web ini</h2>
+    <p>Situs ini tidak memakai cookie atau analitik dan tidak memuat font atau skrip dari perusahaan lain. Situs ini dihosting di GitHub Pages; seperti layanan hosting lainnya, GitHub dapat menyimpan log teknis seperti alamat IP demi keamanan. Lihat <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Pernyataan Privasi GitHub</a>. Tautan tip Ko-fi membawamu ke Ko-fi, yang punya kebijakan privasinya sendiri.</p>
+    <h2>Anak-anak</h2>
+    <p>Game kami tidak mengumpulkan data dari siapa pun, termasuk anak-anak.</p>
+    <h2>Penafian</h2>
+    <p>Game kami adalah fiksi. Semua karakter, orang, keluarga, dan tempat adalah rekaan, dan kemiripan dengan orang sungguhan hanyalah kebetulan. Gublijare Production tidak bertanggung jawab atas gigitan nyamuk, tepukan, atau pukulan sungguhan. Tolong jangan meniru nyamuk.</p>
+    <h2>Perubahan dan kontak</h2>
+    <p>Jika kebijakan ini berubah, versi baru akan diterbitkan di halaman ini dengan tanggal baru. Pertanyaan: <span class="mail">mikaelberglund175@gmail.com</span></p>
+  </article>
 </div>
 <script>
 (function(){
-  const ok={sv:1,en:1,fi:1};
+  const ok={sv:1,en:1,fi:1,es:1,pt:1,de:1,fr:1,ja:1,ko:1,id:1};
   let q=""; try{q=(new URLSearchParams(location.search).get("lang")||"").toLowerCase();}catch(e){}
   let l=ok[q]?q:null;
   if(!l){try{const s=localStorage.getItem("gub_lang"); if(ok[s])l=s;}catch(e){}}
   if(!l){const n=(navigator.language||"en").slice(0,2).toLowerCase(); l=ok[n]?n:"en";}
   function set(x){document.documentElement.lang=x;
-    document.querySelectorAll(".langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===x?"true":"false"));
+    document.getElementById("lang").value=x;
     document.getElementById("home").setAttribute("href","index.html?lang="+x);
     try{localStorage.setItem("gub_lang",x);}catch(e){}}
-  document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click",()=>set(b.dataset.l)));
+  document.getElementById("lang").addEventListener("change",e=>set(e.target.value));
   set(l);
 })();
 </script>
