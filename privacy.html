@@ -295,13 +295,13 @@ html[lang="sv"] [data-lang="sv"],html[lang="en"] [data-lang="en"],html[lang="fi"
 <script>
 (function(){
   const ok={sv:1,en:1,fi:1,es:1,pt:1,de:1,fr:1,ja:1,ko:1,id:1};
-  let q=""; try{q=(new URLSearchParams(location.search).get("lang")||"").toLowerCase();}catch(e){}
+  let q="",app=false; try{const sp=new URLSearchParams(location.search);q=(sp.get("lang")||"").toLowerCase();app=sp.get("app")==="1";}catch(e){}
   let l=ok[q]?q:null;
   if(!l){try{const s=localStorage.getItem("gub_lang"); if(ok[s])l=s;}catch(e){}}
   if(!l){const n=(navigator.language||"en").slice(0,2).toLowerCase(); l=ok[n]?n:"en";}
   function set(x){document.documentElement.lang=x;
     document.querySelectorAll(".langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===x?"true":"false"));
-    document.getElementById("home").setAttribute("href","index.html?lang="+x);
+    document.getElementById("home").setAttribute("href",app?"index.html?app=1&lang="+x+"#mosquito":"index.html?lang="+x);
     try{localStorage.setItem("gub_lang",x);}catch(e){}}
   document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click",()=>set(b.dataset.l)));
   set(l);

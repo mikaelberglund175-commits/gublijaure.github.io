@@ -1,0 +1,19 @@
+GOOGLE PLAY – UTVECKLARSIDA (Gublijare Production)
+==================================================
+Var: Play Console > Utvecklarkonto (Developer account) > Utvecklarsida (Developer page).
+Kräver minst ett publicerat spel (Mosquito måste vara ute i produktion först).
+
+BILDER
+- Utvecklarikon:  developer_icon_512.png   (512 x 512, 32-bitars PNG)
+- Sidhuvud:       header_4096x2304.jpg     (4096 x 2304, JPG utan genomskinlighet)
+
+KAMPANJTEXT (max 140 tecken)
+en: Short games, zero ads, zero data collected. Made by a one-person studio up north in Sweden. Play one in a coffee break.
+sv: Korta spel, ingen reklam, ingen data samlas in. Gjorda av en enmansstudio uppe i norr. Spela ett på fikarasten.
+fi: Lyhyitä pelejä, ei mainoksia, ei tietojen keruuta. Pohjois-Ruotsin yhden hengen studiolta. Pelaa yksi kahvitauolla.
+
+WEBBPLATS
+https://gublijuare.com/
+
+UTVALT SPEL
+Mosquito: Summer Bite (com.gublijare.mosquito)

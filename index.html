@@ -86,7 +86,8 @@ h3{font:800 20px/1.25 var(--body);margin:0 0 8px}
 
 /* game card */
 .games{display:grid;gap:22px}
-.game{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.game{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;scroll-margin-top:16px}
+.game.focus{border-color:#ffb238;box-shadow:0 0 0 2px rgba(255,178,56,.45)}
 .game-head{display:flex;gap:18px;align-items:center;padding:22px 22px 0}
 .game-head img{width:84px;height:84px;border-radius:20px;flex:none}
 .game-head h3{font:900 clamp(22px,3vw,30px)/1.05 var(--display);margin:0 0 6px;letter-spacing:-.01em}
@@ -178,7 +179,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:10px}
     <p class="label" data-i="gamesLabel">Games</p>
     <h2 data-i="gamesH">On the shelf</h2>
     <div class="games">
-      <article class="game" aria-labelledby="mq-title">
+      <article class="game" id="mosquito" aria-labelledby="mq-title">
         <div class="game-head">
           <img src="img/mosquito_icon.png" alt="Mosquito app icon" width="84" height="84">
           <div>
@@ -338,11 +339,14 @@ function setLang(l){
   document.documentElement.lang=l;
   document.querySelectorAll("[data-i]").forEach(e=>{const v=T[l][e.dataset.i]; if(v!==undefined)e.innerHTML=v; else e.innerHTML=T.en[e.dataset.i];});
   document.querySelectorAll(".langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l?"true":"false"));
-  document.querySelectorAll('a[href^="privacy.html"]').forEach(a=>a.setAttribute("href","privacy.html?lang="+l));
+  document.querySelectorAll('a[href^="privacy.html"]').forEach(a=>a.setAttribute("href","privacy.html?"+(params.get("app")==="1"?"app=1&":"")+"lang="+l));
   try{localStorage.setItem("gub_lang",l);}catch(e){}
 }
 document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.l)));
 setLang(pick());
+// Links from a game (e.g. #mosquito) land on that game, after translation has settled the layout.
+const tgt=location.hash?document.getElementById(location.hash.slice(1)):null;
+if(tgt&&tgt.classList.contains("game")){tgt.classList.add("focus");setTimeout(()=>tgt.scrollIntoView({block:"start"}),0);}
 
 /* Pixel logo: 5x7 bitmap font, boots in row by row like an old home computer. */
 const F={G:["01110","10001","10000","10111","10001","10001","01111"],U:["10001","10001","10001","10001","10001","10001","01110"],
